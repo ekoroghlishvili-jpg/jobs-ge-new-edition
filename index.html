@@ -7,7 +7,7 @@
 
   <!-- Bootstrap, ქართული შრიფტები. ჩვენი CSS ქვემოთ, Bootstrap-ის შემდეგ მოდის -->
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Georgian:wght@400;700&family=Noto+Serif+Georgian:wght@800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Georgian:wght@400;700&family=Noto+Serif+Georgian:wght@800&family=Playfair+Display:ital,wght@1,700&display=swap" rel="stylesheet">
 
   <style>
 /* ===== პალიტრა: მთელ საიტზე მხოლოდ ეს ფერები ===== */
@@ -37,6 +37,8 @@ main:focus { outline: 0; }
 /* ===== მენიუ ===== */
 .site-nav { background: var(--ink); }
 .site-nav .navbar-brand { font-family: "Noto Serif Georgian", serif; font-weight: 800; }
+/* ლოგოში „New Edition“: დახრილი Playfair Display, კორალისფერი */
+.brand-ed { font-family: "Playfair Display", serif; font-style: italic; font-weight: 700; color: var(--coral); letter-spacing: .01em; }
 .site-nav .nav-link { font-size: .93rem; }
 .site-nav .nav-link:hover, .site-nav .nav-link:focus-visible { color: var(--lilac); }
 .site-nav .nav-link.active { color: var(--white); box-shadow: inset 0 -3px 0 var(--coral); }
@@ -169,6 +171,8 @@ main:focus { outline: 0; }
 .chart { background: var(--white); border: 1px solid var(--line); border-radius: 14px; padding: 24px; margin-bottom: 24px; min-width: 0; }
 .chart h2 { font-size: 1.2rem; margin-bottom: 4px; }
 .chart-note { font-size: .88rem; color: var(--muted); margin-bottom: 18px; }
+/* ბარათი, რომელშიც Flourish-ის გრაფიკია: ფონი გრაფიკის ფონს (#f0effc) ემთხვევა */
+.chart:has(> iframe) { background: var(--paper); }
 .chart-tools { margin-top: 16px; display: flex; gap: 10px; align-items: center; flex-wrap: wrap; font-size: .82rem; color: var(--muted); }
 .bar-row { margin-bottom: 11px; font-size: .86rem; line-height: 1.3; }
 .bar-line { display: flex; align-items: center; gap: 10px; }
@@ -330,6 +334,12 @@ main:focus { outline: 0; }
 .credit-uni b:first-child { font-size: 1.55rem; }
 .credit-uni b + b { font-size: 1.05rem; color: var(--lilac); }
 .footer-notes p { color: var(--lilac); font-size: .82rem; }
+/* მეთოდოლოგია: ჩაკეცილი, დაჭერით იშლება */
+.footer-notes .method summary { display: inline-block; cursor: pointer; color: var(--white); font-size: .82rem; font-weight: 700; margin-bottom: 10px; }
+.footer-notes .method summary::-webkit-details-marker { display: none; }
+.footer-notes .method summary::before { content: "▸"; display: inline-block; margin-right: 6px; color: var(--coral); transition: transform .2s; }
+.footer-notes .method[open] summary::before { transform: rotate(90deg); }
+.footer-notes .method summary:focus-visible { outline: 2px solid var(--coral); outline-offset: 3px; border-radius: 4px; }
 
 /* ===== ტელეფონი ===== */
 @media (max-width: 575px) {
@@ -365,7 +375,7 @@ main:focus { outline: 0; }
   <!-- ===== მენიუ ===== -->
   <nav class="navbar navbar-expand-xl navbar-dark sticky-top site-nav">
     <div class="container">
-      <a class="navbar-brand" href="#/">Jobs.ge New Edition</a>
+      <a class="navbar-brand" href="#/">Jobs.ge <span class="brand-ed">New Edition</span></a>
       <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu" aria-controls="menu" aria-expanded="false" aria-label="მენიუ">
         <span class="navbar-toggler-icon"></span>
       </button>
@@ -395,18 +405,22 @@ main:focus { outline: 0; }
   <footer class="footer">
     <div class="container">
       <div class="credits">
-        <p class="credits-title">Jobs.ge New Edition</p>
+        <p class="credits-title">Jobs.ge <span class="brand-ed">New Edition</span></p>
         <div class="credit"><span>ავტორები</span><b>ეკატერინე ქოროღლიშვილი</b><b>ნიკოლოზ ნაჭყებია</b></div>
         <div class="credit"><span>საგანი</span><b>ციფრული თხრობა და მულტიმედია კონტენტის შექმნა</b></div>
         <div class="credit"><span>სასწავლო პროგრამა</span><b>PR (პიარი) და კომუნიკაცია</b></div>
         <div class="credit credit-uni"><b>კავკასიის უნივერსიტეტი</b><b>CSM</b></div>
       </div>
       <div class="footer-notes">
-      <p>Jobs.ge New Edition სასწავლო პროექტია და jobs.ge-სთან დაკავშირებული არ არის. ვაკანსიები jobs.ge-ზეა გამოქვეყნებული და თითოეული განცხადების ბმული სწორედ იქ მიგიყვანს.</p>
+      <p>Jobs.ge New Edition სასწავლო პროექტია და jobs.ge-სთან დაკავშირებული არ არის.<br>წყარო: jobs.ge, 2 584 ვაკანსია, 9 ნოემბერი – 9 დეკემბერი 2026.</p>
+      <details class="method">
+      <summary>როგორ დავითვალეთ</summary>
+      <p>ვაკანსიები jobs.ge-ზეა გამოქვეყნებული და თითოეული განცხადების ბმული სწორედ იქ მიგიყვანს.</p>
       <p>წყარო: jobs.ge, ყველა 17 სფერო, ვაკანსიები, 9 დეკემბერი 2026. მონაცემები Instant Data Scraper-ით გადმოვწერეთ და მივიღეთ 2 584 განცხადება (გამოქვეყნებული 9 ნოემბრიდან 9 დეკემბრამდე). PR/მარკეტინგის სფეროში 141 განცხადებაა.</p>
       <p>ხუთ სფეროში (ადმინისტრაცია, ფინანსები, გაყიდვები, ლოგისტიკა, კვება) გადმოწერილი ფაილი 300 განცხადებაზე შეწყდა, ამიტომ იქ მხოლოდ ბოლო 300 განცხადებაა და რაოდენობა „300+“-ით წერია. ვაკანსია ორ სფეროშიც შეიძლება იყოს, ამიტომ სფეროების ჯამი 2 584-ზე მეტია. ფინანსების, მშენებლობის, IT-ისა და მედიცინის ფაილებში „$$“ ნიშანი არ იყო.</p>
       <p>PR/მარკეტინგის ჯგუფი, დონე და სტაჟირება ვაკანსიის სათაურებით განვსაზღვრეთ, ამიტომ ზოგი ვაკანსია შეიძლება სხვაგვარადაც დაჯგუფებულიყო. ეს ერთი საიტის ერთი თვის მონაცემებია და მთელ შრომის ბაზარს არ ასახავს. ვაკანსიის სრული ტექსტი jobs.ge-ზეა. CV-ით ვაკანსიების შერჩევა, თამაშები და განაცხადების სტატუსები ამ საიტზე პროტოტიპის სახითაა: ყველაფერი მხოლოდ შენს ბრაუზერში მუშაობს.</p>
       <p>ადგილი (თბილისი და სხვა ქალაქები) jobs.ge-ს ლოკაციის ტეგს ეყრდნობა. ტეგი 520 ვაკანსიას აქვს, დანარჩენი თბილისად ითვლება. ეს დაშვებაა და ზუსტი არ არის.</p>
+      </details>
       </div>
     </div>
   </footer>
@@ -3291,7 +3305,9 @@ const PHOTOS = {
   // comm: "images/communication.jpg", adjacent: "images/adjacent.jpg"
 };
 
-const FLOURISH = { categories: "", fields: "", levels: "", salary: "" };
+const FLOURISH = { categories: "31206182", fields: "31206202", levels: "31206206", salary: "31206217" };
+const FLOURISH_H = { categories: 760, fields: 420, levels: 380, salary: 440 };    // iframe-ის სიმაღლე, px: კომპიუტერი
+const FLOURISH_HM = { categories: 900, fields: 440, levels: 440, salary: 440 };   // iframe-ის სიმაღლე, px: ვიწრო ეკრანი (576px-ზე ვიწრო)
 
 // ===== 2. ვაკანსიებისთვის სფეროს განსაზღვრა სათაურით =====
 const PRJOBS = JOBS.filter(function (j) { return j.cats.indexOf(PR_CAT) >= 0; });   // PR/მარკეტინგის სფერო
@@ -3398,7 +3414,7 @@ function pageHome() {
       h("div", { class: "map-mini-wrap" }, h("p", { class: "map-mini-cap" }, "სად არის სამუშაო?"), mapMini())),
     h("div", { class: "content" }, h("div", { class: "container" },
       h("section", { class: "entry-banner" },
-        h("div", null, h("h2", null, "იპოვე შენზე ზუსტად მორგებული ვაკანსია"), h("p", null, "ატვირთე CV ან ითამაშე და გაიგე, როგორი ტიპი ხარ.")),
+        h("div", null, h("h2", null, "იპოვე შენზე ზუსტად მორგებული ვაკანსია"), h("p", null, "ატვირთე CV ან ითამაშე და გაიგე, რომელია შენი პროფილი.")),
         h("div", { class: "entry-btns" }, h("a", { class: "btn btn-light btn-lg", href: "#/cv", onclick: pickCv }, "CV-ს ატვირთვა"), h("a", { class: "btn btn-outline-light btn-lg", href: "#/game" }, "თამაში"))),
       h("div", { class: "cards" }, cards),
       h("p", { class: "hint mt-3" }, "300+ ნიშნავს, რომ გადმოწერილი ფაილი 300 ვაკანსიაზე შეწყდა და სინამდვილეში მეტია. ვაკანსია ორ სფეროშიც შეიძლება იყოს."),
@@ -3432,7 +3448,7 @@ function pageFields() {
       h("p", { class: "hint mt-3" }, "ზოგი ვაკანსია ორ მიმართულებაში ითვლება, მაგალითად „კომუნიკაციისა და სოციალური მედიის სპეციალისტი“."),
       h("div", { class: "steps" },
         h("a", { class: "step text-decoration-none text-reset", href: "#/students" }, h("h3", null, "სტუდენტებისთვის"), h("p", null, "სტაჟირება და დამწყები პოზიციები.")),
-        h("a", { class: "step text-decoration-none text-reset", href: "#/game" }, h("h3", null, "ითამაშე და გაიგე შენი ტიპი"), h("p", null, "8 კლიენტი, 1 წუთი: ტიპი, უნარები და სფერო.")),
+        h("a", { class: "step text-decoration-none text-reset", href: "#/game" }, h("h3", null, "ითამაშე და გაიგე, რომელია შენი პროფილი"), h("p", null, "8 კლიენტი, 1 წუთი: პროფილი, უნარები და სფერო.")),
         h("a", { class: "step text-decoration-none text-reset", href: "#/office" }, h("h3", null, "ოფისი"), h("p", null, "სცადე სხვადასხვა სამუშაო და ნახე, რომელი მოგწონს.")),
         h("a", { class: "step text-decoration-none text-reset", href: "#/stats" }, h("h3", null, "სტატისტიკა"), h("p", null, "ვაკანსიების განაწილება გრაფიკებზე."))
       )))
@@ -4002,7 +4018,7 @@ function pageCV() {
         h("div", { class: "form-check mb-3" }, entry, h("label", { class: "form-check-label", for: "cv-entry" }, "მხოლოდ დამწყებთათვის (სტაჟიორი, ჯუნიორი, ასისტენტი)")),
         h("button", { class: "btn btn-ink btn-lg w-100", type: "button", onclick: find }, "შესაბამისი ვაკანსიების პოვნა"),
         h("p", { class: "hint mt-3 mb-2" }, "CV-ს ფაილი შენს ბრაუზერში რჩება და არსად იგზავნება."),
-        h("p", { class: "mb-0" }, "CV არ გაქვს? ", h("a", { href: "#/game" }, "ითამაშე და გაიგე შენი ტიპი")))),
+        h("p", { class: "mb-0" }, "CV არ გაქვს? ", h("a", { href: "#/game" }, "ითამაშე და გაიგე, რომელია შენი პროფილი")))),
       h("div", { class: "col-lg-7" }, out))))
   ];
 }
@@ -4051,7 +4067,7 @@ function flourishOr(key, fallback, title) {
   if (m) v = m[1];
   if (!v) return fallback;
   const src = v.indexOf("http") === 0 ? v : v.indexOf("visualisation") === 0 ? "https://flo.uri.sh/" + v + "/embed" : "https://flo.uri.sh/visualisation/" + v + "/embed";
-  return h("iframe", { src: src, title: title, loading: "lazy", style: "width:100%;height:520px;border:0",
+  return h("iframe", { src: src, title: title, loading: "lazy", style: "width:100%;height:" + ((window.innerWidth < 576 ? FLOURISH_HM[key] : FLOURISH_H[key]) || 520) + "px;border:0",
     sandbox: "allow-same-origin allow-forms allow-scripts allow-downloads allow-popups allow-popups-to-escape-sandbox allow-top-navigation-by-user-activation" });
 }
 function downloadCsv(name, rows) {              // CSV Flourish-ში ასატვირთად
@@ -4060,10 +4076,13 @@ function downloadCsv(name, rows) {              // CSV Flourish-ში ასა
   document.body.append(a); a.click(); a.remove();
 }
 function chartCard(key, title, note, fallback, file, rows) {
-  return h("section", { class: "chart" }, h("h2", null, title), h("p", { class: "chart-note" }, note), flourishOr(key, fallback, title),
+  const chart = flourishOr(key, fallback, title);
+  const fl = chart.tagName === "IFRAME";          // Flourish-ის გრაფიკს სათაური, შენიშვნა და წყარო თავისი აქვს
+  return h("section", { class: "chart" }, h("h2", fl ? { class: "visually-hidden" } : null, title), !fl && h("p", { class: "chart-note" }, note), chart,
     h("div", { class: "chart-tools" },
       h("button", { class: "btn btn-line btn-sm", type: "button", onclick: function () { downloadCsv(file, rows); } }, "CSV ფაილის ჩამოტვირთვა"),
-      h("span", null, "წყარო: ", h("a", { href: "https://jobs.ge", target: "_blank", rel: "noopener" }, "jobs.ge"), ", " + DATA_DATE)));
+      fl ? h("span", null, "გრაფიკი: ", h("a", { href: "https://flourish.studio", target: "_blank", rel: "noopener" }, "Flourish"))
+        : h("span", null, "წყარო: ", h("a", { href: "https://jobs.ge", target: "_blank", rel: "noopener" }, "jobs.ge"), ", " + DATA_DATE)));
 }
 function pageStats() {
   const catRows = CATEGORIES.map(function (n, i) { return [n, catCount(i), catLabel(i)]; }).sort(function (a, b) { return b[1] - a[1]; });
@@ -4375,7 +4394,7 @@ function resultView() {
       h("div", { class: "d-flex gap-2 flex-wrap" },
         h("button", { class: "btn btn-line", type: "button", onclick: function () { officeShow("room"); } }, "სხვა სადგურის ცდა"),
         h("button", { class: "btn btn-line", type: "button", onclick: function () { resetOffice(); officeShow("room"); } }, "თავიდან დაწყება"),
-        h("a", { class: "btn btn-line", href: "#/game" }, "გაიგე შენი ტიპი"),
+        h("a", { class: "btn btn-line", href: "#/game" }, "გაიგე, რომელია შენი პროფილი"),
         h("a", { class: "btn btn-ink", href: "#/cv" }, "ზუსტი შერჩევა CV-ით"))))
   ];
 }
@@ -4387,7 +4406,7 @@ function pageOffice() {
   return roomView();
 }
 
-// ===== 12გ. თამაში „მონსტრების სააგენტო“: შენი ტიპი, უნარები და სფერო =====
+// ===== 12გ. თამაში „მონსტრების სააგენტო“: შენი პროფილი, უნარები და სფერო =====
 const SKILLS = {
   write: { name: "წერა", f: { pr: 1, comm: 1, smm: 0.5 }, rx: /კოპირაიტ|ტექსტ|კონტენტ|რედაქტ/i },
   speak: { name: "საუბარი და მედია", f: { pr: 1, comm: 1 }, rx: /პრეს|მედია|საზოგადოებასთან|\bPR\b|კომუნიკაც/i },
@@ -4441,7 +4460,7 @@ function onGamePage() { return location.hash.replace(/^#\/?/, "").split("/")[0] 
 // ----- ეკრანები -----
 function quizIntro() {
   return [
-    pageHead("მონსტრების სააგენტო", "8 კლიენტი, დაახლოებით 1 წუთი. ბოლოს გაიგებ, როგორი ტიპი ხარ, რა უნარები გაქვს და რომელ სფეროში ხედავ თავს.", [{ text: "სფეროები", href: "#/" }, { text: "თამაში" }]),
+    pageHead("მონსტრების სააგენტო", "8 კლიენტი, დაახლოებით 1 წუთი. ბოლოს გაიგებ, რომელია შენი პროფილი, რა უნარები გაქვს და რომელ სფეროში ხედავ თავს.", [{ text: "სფეროები", href: "#/" }, { text: "თამაში" }]),
     h("div", { class: "content" }, h("div", { class: "container" },
       h("div", { class: "stage" },
         h("div", { class: "stage-top" },
@@ -4534,7 +4553,7 @@ function quizResult() {
     h("div", { class: "content" }, h("div", { class: "container" },
       h("section", { class: "profile" },
         h("div", { class: "scene-mon" }, monsterSvg(Object.assign({}, top.mon, { happy: true }), 150)),
-        h("div", null, h("p", { class: "label" }, "შენი ტიპი"),
+        h("div", null, h("p", { class: "label" }, "შენი პროფილი"),
           h("h2", null, mixed ? top.name + " და " + TYPES[types[1]].name : top.name),
           h("p", null, mixed ? top.txt + " " + TYPES[types[1]].txt : top.txt))),
       h("div", { class: "row gy-4 gx-lg-4 mb-4" },
@@ -4570,7 +4589,7 @@ function startPopup() {
     const dlg = h("dialog", { class: "popup", "aria-labelledby": "popup-title" },
       h("div", { class: "popup-mon" }, monsterSvg({ c: "#e85432", eyes: 3, kind: "horns", happy: true }, 110)),
       h("h2", { id: "popup-title" }, "იპოვე შენზე ზუსტად მორგებული ვაკანსია"),
-      h("p", null, "ატვირთე CV ან ითამაშე. თამაში გაჩვენებს, როგორი ტიპი ხარ, რა უნარები გაქვს და რომელ სფეროში ხედავ თავს."),
+      h("p", null, "ატვირთე CV ან ითამაშე და გაიგე, რომელია შენი პროფილი."),
       h("div", { class: "popup-btns" },
         h("a", { class: "btn btn-ink btn-lg", href: "#/cv", onclick: function (e) { dlg.close(); pickCv(e); } }, "ატვირთე CV"),
         h("a", { class: "btn btn-coral btn-lg", href: "#/game", autofocus: true, onclick: function () { dlg.close(); } }, "ითამაშე")),
