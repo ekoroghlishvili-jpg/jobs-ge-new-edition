@@ -345,12 +345,19 @@ main:focus { outline: 0; }
 @media (max-width: 575px) {
   .cards { grid-template-columns: repeat(2, 1fr); gap: 12px; }
   .flip { height: 150px; }
-  .flip.tall { grid-column: 1 / -1; height: 290px; }
+  .flip.tall { grid-column: 1 / -1; height: 230px; }
   .face { padding: 14px; }
   .front h3 { font-size: 1.02rem; }
   .back { font-size: .82rem; gap: 5px; }
   .back p.back-title { font-size: .95rem; margin: 0; }
   .back .back-count b { font-size: 1.7rem; }
+  /* ბარათის უკანა მხარე ტელეფონზე: ყველაფერი ეტევა, ღილაკი არ იჭრება */
+  .flip { height: 172px; }
+  .flip:not(.tall) .back { justify-content: space-between; gap: 2px; line-height: 1.3; }
+  .back .back-count { gap: 5px; }
+  .back .back-count b { font-size: 1.4rem; }
+  .back .back-note { font-size: .7rem; }
+  .back .btn-sm { padding: 3px 12px; font-size: .78rem; }
   .page-head { padding: 32px 0; }
   .content { padding: 30px 0 48px; }
   .job { grid-template-columns: 48px 1fr; gap: 4px 14px; padding: 14px 16px; }
